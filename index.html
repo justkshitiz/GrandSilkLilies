@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Grand Silk Lilies — Live Rust + Wasm + WebGL2 Workflow</title>
+<link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+
+<div id="hud-bar">
+  <div class="hud-pill" id="status-pill">
+    <span class="pulse-dot" id="status-dot"></span>
+    <span id="status-label">1 · Initializing Cargo.toml &amp; crate</span>
+    <span id="line-counter">Ln 1 · 1 / 420</span>
+  </div>
+  <div class="hud-actions">
+    <button class="hud-btn" id="btnSpeed" type="button">1× Speed</button>
+    <button class="hud-btn" id="btnSkip" type="button">Skip »</button>
+    <button class="hud-btn" id="btnReplay" type="button" style="display:none;">&lt;/&gt; Replay Code</button>
+  </div>
+</div>
+
+<div id="director-stage">
+  <canvas id="gl"></canvas>
+  <div id="code-stage">
+    <div id="code-camera">
+      <div id="code-panel">
+        <div id="ide-chrome">
+          <div class="ide-dots"><span></span><span></span><span></span></div>
+          <div id="ide-breadcrumb">GrandSilkLilies / Cargo.toml</div>
+          <div class="ide-badge">RUST + WASM</div>
+        </div>
+        <div id="ide-body">
+          <aside id="ide-sidebar">
+            <div class="ide-side-head">EXPLORER</div>
+            <div class="ide-tree-root">▾ GrandSilkLilies</div>
+            <div id="ide-tree"></div>
+          </aside>
+          <div id="ide-main">
+            <div id="ide-tabs"></div>
+            <div id="ide-viewport">
+              <div id="code-scroll"></div>
+              <div id="cursor-halo"></div>
+              <div id="glow-cursor"></div>
+              <canvas id="cursor-trail"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bloom-dock" id="dock">
+  <button class="stage-btn" id="btnBud" type="button">Bud</button>
+  <div class="track-wrap" id="track">
+    <div class="track-bg">
+      <div class="track-fill" id="fill"></div>
+      <div class="track-notch" id="notch"></div>
+      <div class="track-thumb" id="thumb"></div>
+    </div>
+  </div>
+  <button class="stage-btn" id="btnBloom" type="button">Bloom</button>
+  <button class="stage-btn" id="btnGrand" type="button">Grand</button>
+</div>
+
+<script src="./bench.js?v=1"></script>
+<script src="./director.js?v=1"></script>
+<script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
